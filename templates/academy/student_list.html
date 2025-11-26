@@ -1,0 +1,29 @@
+{% include "academy/navbar.html" %}
+
+<h2>Student List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Trainer</th>
+        <th>Active</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.first_name }} {{ s.last_name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.enrolled_course.course_name }}</td>
+        <td>{{ s.trainer.first_name }} {{ s.trainer.last_name }}</td>
+        <td>
+            {% if s.is_active %}
+                Active
+            {% else %}
+                Not Active
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

@@ -1,0 +1,27 @@
+{% include "academy/navbar.html" %}
+
+<h2>Trainer List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Full Name</th>
+        <th>Expertise</th>
+        <th>Email</th>
+        <th>Photo</th>
+    </tr>
+
+    {% for t in trainers %}
+    <tr>
+        <td>{{ t.first_name }} {{ t.last_name }}</td>
+        <td>{{ t.expertise }}</td>
+        <td>{{ t.email }}</td>
+        <td>
+            {% if t.trainer_photo %}
+                <img src="{{ t.trainer_photo.url }}" width="80">
+            {% else %}
+                No Photo
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

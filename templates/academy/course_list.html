@@ -1,0 +1,27 @@
+{% include "academy/navbar.html" %}
+
+<h2>Course List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Course Name</th>
+        <th>Duration (weeks)</th>
+        <th>Image</th>
+        <th>Description</th>
+    </tr>
+
+    {% for c in courses %}
+    <tr>
+        <td>{{ c.course_name }}</td>
+        <td>{{ c.duration }}</td>
+        <td>
+            {% if c.course_image %}
+                <img src="{{ c.course_image.url }}" width="80">
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+        <td>{{ c.description }}</td>
+    </tr>
+    {% endfor %}
+</table>
